@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emil Fekete Davidsson</title>
+<meta name="description" content="Data Science and Business Analytics student at Bocconi. I build data and AI tools and measure whether they work.">
+<meta property="og:title" content="Emil Fekete Davidsson">
+<meta property="og:description" content="Data Science and Business Analytics at Bocconi. Projects, experience and CV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emildavidzzon.github.io/">
+<meta property="og:image" content="https://emildavidzzon.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f4f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318202b'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23f2f4f1'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url(fonts/newsreader-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url(fonts/newsreader-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Same identity as Emil.ai: cool paper and blue-black ink. The three model
+   colours appear only where they mean a model. */
+:root {
+  --paper: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --ink-2: #2c3644;
+  --muted: #5b6470;
+  --faint: #8a929c;
+  --rule: #d6dbd4;
+  --haiku: #1f7f59;   --haiku-soft: #dcefe6;
+  --sonnet: #a26f0c;  --sonnet-soft: #f4e9d2;
+  --opus: #5a3ea6;    --opus-soft: #e7e1f5;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --wrap: 72rem;
+}
+
+* { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body { margin: 0; line-height: 1.5; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--haiku); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 2rem; }
+
+/* ---------- Top bar: appears once the hero scrolls away ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-101%);
+  transition: transform .35s var(--ease);
+}
+.topbar.show { transform: none; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; gap: 1rem; }
+.topbar .who { font-weight: 650; text-decoration: none; letter-spacing: -0.01em; }
+.topbar nav { display: flex; gap: 1.5rem; font-size: .9rem; }
+.topbar nav a { text-decoration: none; color: var(--muted); }
+.topbar nav a:hover { color: var(--ink); }
+.topbar nav .cv { color: var(--ink); font-weight: 600; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 6.5rem 0 5rem; }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 4rem;
+  align-items: center;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7.4vw, 6rem);
+  font-weight: 680;
+  line-height: .95;
+  letter-spacing: -0.035em;
+}
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .line > span { display: inline-block; }
+.lede {
+  margin: 1.75rem 0 0;
+  max-width: 30rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.42;
+}
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 2.25rem 0 0; padding: 0; list-style: none; font-size: .95rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.25rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-weight: 600; text-decoration: none;
+  transition: background .2s, transform .2s var(--ease);
+}
+.btn:hover { background: var(--ink-2); color: var(--paper); transform: translateY(-1px); }
+.btn svg { width: 1rem; height: 1rem; }
+
+/* Load sequence: one orchestrated reveal, then nothing moves unless asked. */
+.js .reveal-up > span { transform: translateY(105%); }
+.js .fade { opacity: 0; transform: translateY(8px); }
+.js.loaded .reveal-up > span { transform: none; transition: transform .9s var(--ease); }
+.js.loaded .reveal-up.l2 > span { transition-delay: .08s; }
+.js.loaded .fade { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js.loaded .fade.d1 { transition-delay: .35s; }
+.js.loaded .fade.d2 { transition-delay: .5s; }
+.js.loaded .fade.d3 { transition-delay: .7s; }
+
+/* ---------- Live router console ---------- */
+.console {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 0 rgba(24, 32, 43, .03), 0 24px 48px -28px rgba(24, 32, 43, .28);
+}
+.console-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
+.console-head h2 { margin: 0; font-size: 1rem; font-weight: 650; }
+.live { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--haiku); box-shadow: 0 0 0 0 rgba(31, 127, 89, .45); animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(31,127,89,.45); } 70% { box-shadow: 0 0 0 7px rgba(31,127,89,0); } 100% { box-shadow: 0 0 0 0 rgba(31,127,89,0); } }
+.console-sub { margin: .25rem 0 0; font-size: .85rem; color: var(--muted); }
+
+.prompt {
+  margin: 1.25rem 0 0;
+  min-height: 5.6rem;
+  padding: .9rem 1rem;
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -0.15em; background: var(--ink); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.meters { display: grid; gap: .7rem; margin: 1.25rem 0 0; }
+.meter { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; align-items: center; gap: .75rem; font-size: .82rem; color: var(--muted); }
+.meter .track { position: relative; height: 6px; border-radius: 99px; background: #e8ebe6; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: var(--ink); transition: width .7s var(--ease), background .3s; }
+.meter .tick { position: absolute; top: -4px; bottom: -4px; left: 10%; width: 2px; border-radius: 1px; background: var(--faint); }
+.meter .val { text-align: right; color: var(--ink); }
+.meter.over .fill { background: var(--fill-on, var(--sonnet)); }
+
+.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.25rem 0 0; }
+.lane {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: .65rem .75rem;
+  transition: border-color .25s, background .25s, color .25s, transform .35s var(--ease);
+}
+.lane b { display: block; font-size: .95rem; font-weight: 650; }
+.lane small { display: block; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.lane.scan { border-color: var(--ink); }
+.lane.on { transform: translateY(-2px); }
+.lane[data-tier="0"].on { background: var(--haiku-soft); border-color: var(--haiku); }
+.lane[data-tier="1"].on { background: var(--sonnet-soft); border-color: var(--sonnet); }
+.lane[data-tier="2"].on { background: var(--opus-soft); border-color: var(--opus); }
+.lane[data-tier="0"].on b { color: var(--haiku); }
+.lane[data-tier="1"].on b { color: var(--sonnet); }
+.lane[data-tier="2"].on b { color: var(--opus); }
+
+.verdict { margin: 1rem 0 0; min-height: 2.6rem; font-size: .9rem; line-height: 1.45; }
+.verdict strong { font-weight: 650; }
+.verdict .why { color: var(--muted); }
+
+.ledger { margin: 1rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
+.ledger p { margin: 0; }
+.ledger .num { color: var(--ink); font-weight: 600; }
+.ledger .bar { position: relative; height: 6px; margin-top: .6rem; border-radius: 99px; background: var(--haiku-soft); overflow: hidden; }
+.ledger .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); border-radius: 99px; transition: width .7s var(--ease); }
+
+.try { display: flex; gap: .5rem; margin: 1.1rem 0 0; }
+.try input {
+  flex: 1; min-width: 0;
+  padding: .7rem .9rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper);
+  font: inherit; font-size: .92rem; color: var(--ink);
+}
+.try input:focus { outline: none; border-color: var(--ink); background: var(--surface); }
+.try button {
+  padding: .7rem 1.1rem; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.try button:hover { background: var(--ink-2); }
+.rule-note { margin: .75rem 0 0; font-size: .75rem; color: var(--faint); line-height: 1.45; }
+
+/* ---------- Sections ---------- */
+.section { padding: 5.5rem 0 0; }
+.section .wrap { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; }
+.section-title { position: relative; }
+.section-title h2 {
+  position: sticky; top: 5.5rem;
+  margin: 0; padding-top: .9rem;
+  border-top: 2px solid var(--ink);
+  font-size: 1.05rem; font-weight: 650;
+}
+.section-body { max-width: 46rem; border-top: 1px solid var(--rule); padding-top: .9rem; }
+
+/* Projects */
+.project + .project { margin-top: 3rem; }
+.project h3 { margin: 0; font-size: 1.9rem; font-weight: 680; letter-spacing: -0.02em; line-height: 1.1; }
+.project .role { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+.project p.text { margin: 1rem 0 0; font-family: var(--serif); font-size: 1.14rem; line-height: 1.6; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.stats li { border-top: 2px solid var(--ink); padding-top: .6rem; }
+.stats b { display: block; font-size: 2.1rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1; }
+.stats span { display: block; margin-top: .4rem; font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: .95rem; font-weight: 600; }
+.stack { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; }
+
+.featured { padding: 2rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--surface); }
+
+/* Results chart */
+.result { margin: 2rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); }
+.result svg { display: block; width: 100%; max-width: 31rem; height: auto; overflow: visible; }
+.result svg text { font-family: var(--sans); fill: var(--ink); }
+.result svg .axis { fill: var(--muted); }
+.result figcaption { margin-top: .6rem; color: var(--muted); font-size: .85rem; max-width: 36rem; }
+.js .result .grid line { stroke-dasharray: 340; stroke-dashoffset: 340; }
+.js .result.in .grid line { stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--ease); }
+.js .result .pt { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; }
+.js .result .lbl { opacity: 0; }
+.js .result.in .pt { opacity: 1; transform: none; transition: opacity .5s var(--ease) var(--d), transform .6s var(--ease) var(--d); }
+.js .result.in .lbl { opacity: 1; transition: opacity .5s var(--ease) calc(var(--d) + .15s); }
+.result .halo { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.js .result.in .halo { animation: halo 1.6s var(--ease) 1.7s 2; }
+@keyframes halo { 0% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+
+/* Entries */
+.entries { margin: 0; padding: 0; list-style: none; }
+.entry { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
+.entry:first-child { padding-top: .25rem; }
+.entry .what { font-weight: 620; }
+.entry .where { color: var(--muted); font-weight: 400; }
+.entry .when { color: var(--muted); font-size: .9rem; white-space: nowrap; text-align: right; }
+.entry .detail { grid-column: 1 / -1; margin: .2rem 0 0; font-family: var(--serif); font-size: 1.07rem; line-height: 1.55; max-width: 40rem; }
+
+.plain { margin: 0; padding: .25rem 0 0 1.1rem; font-family: var(--serif); font-size: 1.07rem; line-height: 1.6; }
+.plain li + li { margin-top: .45rem; }
+
+footer { margin-top: 6rem; padding: 2rem 0 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+footer p { margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .section .wrap { grid-template-columns: 1fr; gap: 1rem; }
+  .section-title h2 { position: static; }
+  .section-body { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 1.25rem; }
+  .lede { font-size: 1.25rem; }
+  .console { padding: 1.15rem; border-radius: 16px; }
+  .meter { grid-template-columns: 7.6rem 1fr 2.4rem; gap: .5rem; }
+  .featured { padding: 1.25rem; }
+  .stats { grid-template-columns: 1fr; gap: .9rem; }
+  .entry { grid-template-columns: 1fr; }
+  .entry .when { text-align: left; }
+  .topbar nav { gap: 1rem; }
+  .topbar nav .hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal-up > span, .js .fade { transform: none; opacity: 1; }
+  .js .result .pt, .js .result .lbl { opacity: 1; transform: none; }
+  .js .result .grid line { stroke-dashoffset: 0; }
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="topbar" id="topbar" aria-hidden="true">
+  <div class="wrap">
+    <a class="who" href="#top" tabindex="-1">Emil Fekete Davidsson</a>
+    <nav>
+      <a href="#projects" class="hide-sm" tabindex="-1">Projects</a>
+      <a href="#experience" class="hide-sm" tabindex="-1">Experience</a>
+      <a href="#education" class="hide-sm" tabindex="-1">Education</a>
+      <a href="Emil_Fekete_Davidsson_CV.pdf" class="cv" tabindex="-1">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div>
+        <h1>
+          <span class="line reveal-up"><span>Emil Fekete</span></span>
+          <span class="line reveal-up l2"><span>Davidsson</span></span>
+        </h1>
+        <p class="lede fade d1">I study Data Science and Business Analytics at Bocconi. I like building data and AI tools, and then measuring whether they actually work.</p>
+        <ul class="contact fade d2">
+          <li><a class="btn" href="Emil_Fekete_Davidsson_CV.pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Download CV</a></li>
+          <li><a href="https://www.linkedin.com/in/emil-davidsson-21b576266/">LinkedIn</a></li>
+          <li><a href="https://github.com/EmilDavidzzon">GitHub</a></li>
+          <li><a href="mailto:emil.fekete@studbocconi.it">emil.fekete@studbocconi.it</a></li>
+        </ul>
+      </div>
+
+      <div class="console fade d3" id="console">
+        <div class="console-head">
+          <h2>The router from Emil.ai</h2>
+          <span class="live"><i aria-hidden="true"></i>Running in your browser</span>
+        </div>
+        <p class="console-sub">The trained model picks the cheapest Claude model that should answer each question well. Nothing you type leaves this page.</p>
+
+        <div class="prompt" id="prompt" aria-hidden="true"></div>
+
+        <div class="meters" aria-hidden="true">
+          <div class="meter" id="m-up" style="--fill-on: var(--sonnet)">
+            <span>Haiku falls short</span>
+            <span class="track"><span class="fill"></span><span class="tick"></span></span>
+            <span class="val">0%</span>
+          </div>
+          <div class="meter" id="m-opus" style="--fill-on: var(--opus)">
+            <span>Only Opus will do</span>
+            <span class="track"><span class="fill"></span><span class="tick"></span></span>
+            <span class="val">0%</span>
+          </div>
+        </div>
+
+        <div class="lanes" aria-hidden="true">
+          <div class="lane" data-tier="0"><b>Haiku</b><small>$0.10 / $0.50</small></div>
+          <div class="lane" data-tier="1"><b>Sonnet</b><small>$2 / $10</small></div>
+          <div class="lane" data-tier="2"><b>Opus</b><small>$4 / $20</small></div>
+        </div>
+
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+
+        <form class="try" id="try" autocomplete="off">
+          <label class="sr-only" for="ask">Type a question to see which model the router picks</label>
+          <input id="ask" maxlength="2000" placeholder="Type your own question">
+          <button type="submit">Route it</button>
+        </form>
+
+        <div class="ledger" aria-hidden="true">
+          <p><span class="num" id="l-n">0 questions</span> routed: <span class="num" id="l-spent">$0</span> spent, against <span class="num" id="l-opus">$0</span> if every one went to Opus.</p>
+          <div class="bar"><span id="l-bar"></span></div>
+        </div>
+        <p class="rule-note">Sends a question to Sonnet when the chance Haiku falls short passes 10% (the tick), and to Opus when the chance only Opus will do passes 10%. Prices are per million input / output tokens; costs assume a typical reply length.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-title"><h2 id="projects-h">Projects</h2></div>
+      <div class="section-body">
+        <article class="project featured">
+          <h3>Emil.ai</h3>
+          <p class="role">A cost-aware Claude router, with a blind-judged evaluation</p>
+          <p class="text">A chat app that sends every message to the cheapest Claude model likely to answer it as well as the strongest one, and shows next to each answer what it cost and what Opus would have charged.</p>
+          <p class="text">To test it, 58 prompts were answered by Haiku, Sonnet and Opus and judged blind in both orders, with the router scored only on held-out folds. The bigger finding was how much the definition matters: ask for “at least as good as Opus” instead of “no material difference” and Haiku’s share falls from 74% to 31%.</p>
+
+          <ul class="stats">
+            <li><b>74%</b><span>of prompts where Haiku was good enough, at 2% of Opus’s cost</span></li>
+            <li><b>63%</b><span>lower cost than always using Opus, for the trained router</span></li>
+            <li><b>91%</b><span>of the router’s answers judged as good as Opus’s (95% CI 83 to 98%)</span></li>
+          </ul>
+
+          <figure class="result" id="result">
+            <svg viewBox="0 0 400 236" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Answer quality against cost</title>
+              <desc id="chart-desc">Always Haiku: 2% of Opus's cost, 74% as good. Always Sonnet: 40% of the cost, 93%. Trained router: 37% of the cost, 91%. Perfect routing: 34% of the cost, 100%. Always Opus: 100% of the cost, 100%.</desc>
+              <g class="grid">
+                <line x1="48" x2="384" y1="186" y2="186" stroke="var(--rule)"/>
+                <line x1="48" x2="384" y1="102" y2="102" stroke="var(--rule)"/>
+                <line x1="48" x2="384" y1="18" y2="18" stroke="var(--rule)"/>
+              </g>
+              <text class="axis" x="40" y="190" font-size="11" text-anchor="end">70%</text>
+              <text class="axis" x="40" y="106" font-size="11" text-anchor="end">85%</text>
+              <text class="axis" x="40" y="22" font-size="11" text-anchor="end">100%</text>
+              <text class="axis" x="48" y="204" font-size="11" text-anchor="middle">0%</text>
+              <text class="axis" x="216" y="204" font-size="11" text-anchor="middle">50%</text>
+              <text class="axis" x="384" y="204" font-size="11" text-anchor="middle">100%</text>
+              <text class="axis" x="216" y="226" font-size="11" text-anchor="middle">Cost, as a share of always using Opus</text>
+              <!-- x = 48 + cost * 336 ; y = 186 - (quality - 0.70) / 0.30 * 168 -->
+              <g style="--d: .2s"><title>Always Haiku: 2% of the cost, 74% as good as Opus</title>
+                <rect class="pt" x="49.4" y="157.0" width="12" height="12" rx="2" fill="var(--haiku)" stroke="var(--surface)" stroke-width="2"/>
+                <text class="lbl" x="66" y="167" font-size="12">Always Haiku</text></g>
+              <g style="--d: .45s"><title>Always Opus: the baseline</title>
+                <rect class="pt" x="378" y="12" width="12" height="12" rx="2" fill="var(--opus)" stroke="var(--surface)" stroke-width="2"/>
+                <text class="lbl" x="384" y="40" font-size="12" text-anchor="end">Always Opus</text></g>
+              <g style="--d: .7s"><title>Always Sonnet: 40% of the cost, 93% as good as Opus</title>
+                <rect class="pt" x="174.7" y="50.6" width="12" height="12" rx="2" fill="var(--sonnet)" stroke="var(--surface)" stroke-width="2"/>
+                <text class="lbl" x="192" y="61" font-size="12">Always Sonnet</text></g>
+              <g style="--d: .95s"><title>Perfect routing: 34% of the cost, every answer as good as Opus</title>
+                <circle class="pt" cx="163.2" cy="18" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+                <text class="lbl" x="174" y="22" font-size="12">Perfect routing</text></g>
+              <g style="--d: 1.2s"><title>Trained router: 37% of the cost, 91% as good as Opus</title>
+                <circle class="halo" cx="171.3" cy="66.2" r="6.5"/>
+                <circle class="pt" cx="171.3" cy="66.2" r="6.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>
+                <text class="lbl" x="162" y="86" font-size="12" text-anchor="end" font-weight="650">Trained router</text></g>
+            </svg>
+            <figcaption>Share of answers judged as good as Opus’s, against cost. Squares are single models, circles are routers. Up and to the left is better. Always-Sonnet is a strong baseline: on 58 prompts the router can’t yet be told apart from it, and only 3 prompts needed Opus at all.</figcaption>
+          </figure>
+
+          <ul class="links">
+            <li><a href="https://emil-ai-seven.vercel.app">Live site</a></li>
+            <li><a href="https://emil-ai-seven.vercel.app/results">Full results</a></li>
+            <li><a href="https://github.com/EmilDavidzzon/emil-ai">Code</a></li>
+          </ul>
+          <p class="stack">Next.js, TypeScript, Python, scikit-learn, Claude API. The chat is invite-only because it runs on my own API credits.</p>
+        </article>
+
+        <article class="project">
+          <h3>GigoMe</h3>
+          <p class="role">CTO, 16-person student team, Milan</p>
+          <p class="text">A marketplace that connects university students with short-term paid work, from tutoring to event, concert and exhibition staffing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-title"><h2 id="experience-h">Experience</h2></div>
+      <div class="section-body">
+        <ul class="entries">
+          <li class="entry">
+            <span class="what">Business Consultant Intern <span class="where">at Blackmont Consulting, Milan (remote)</span></span>
+            <span class="when">Nov 2026 – present</span>
+            <p class="detail">Market and competitor research, and data analysis behind strategic recommendations for live client engagements.</p>
+          </li>
+          <li class="entry">
+            <span class="what">Software Developer <span class="where">at Skånska Spritfabriken, Lund</span></span>
+            <span class="when">Feb 2025 – present</span>
+            <p class="detail">Built an internal app with Adalo and custom JavaScript that replaced previously manual company workflows.</p>
+          </li>
+          <li class="entry">
+            <span class="what">Summer Trainee, New Business <span class="where">at Duni Group, Malmö</span></span>
+            <span class="when">Jun – Aug 2025</span>
+            <p class="detail">Analyzed user data and ran customer research to find new-business opportunities for Unmo, a professional network for the restaurant industry.</p>
+          </li>
+          <li class="entry">
+            <span class="what">Machine Learning Engineering Intern <span class="where">at Volvo Cars, Lund</span></span>
+            <span class="when">Jun – Aug 2022</span>
+            <p class="detail">Automated data preprocessing in Python, speeding up rear-camera model training for the EX90 and Polestar 3.</p>
+          </li>
+          <li class="entry">
+            <span class="what">Entrepreneur <span class="where">with Lunds Kommun, Lund</span></span>
+            <span class="when">Jul – Aug 2021</span>
+            <p class="detail">Ran a full venture cycle: sold out inventory in 30 minutes through door-knocking and social media, and built an order-management tool that lifted fulfillment efficiency by 200%.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-labelledby="education-h">
+    <div class="wrap">
+      <div class="section-title"><h2 id="education-h">Education</h2></div>
+      <div class="section-body">
+        <ul class="entries">
+          <li class="entry">
+            <span class="what">MSc Data Science and Business Analytics <span class="where">at Bocconi University, Milan</span></span>
+            <span class="when">2026 – 2028</span>
+            <p class="detail">Tekn. Dr Marcus Wallenberg Foundation scholar.</p>
+          </li>
+          <li class="entry">
+            <span class="what">Visiting Graduate Student <span class="where">at Stanford University, International Honors Program</span></span>
+            <span class="when">Summer 2026</span>
+            <p class="detail">Coursework in AI, high-performance computing and finance algorithms, plus statistical consulting at the Department of Statistics. GPA 4.19/4.3.</p>
+          </li>
+          <li class="entry">
+            <span class="what">BSc Business and Economics, Financial Economics <span class="where">at Lund University</span></span>
+            <span class="when">2026</span>
+            <p class="detail">GPA 3.8/4.0. Exchange semester at the Smith School of Business, Queen’s University (GPA 4.12/4.3), and engineering courses in calculus, linear algebra and programming at LTH.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="organizations" aria-labelledby="organizations-h">
+    <div class="wrap">
+      <div class="section-title"><h2 id="organizations-h">Student organizations</h2></div>
+      <div class="section-body">
+        <ul class="plain">
+          <li>Bocconi Students Management Club: Strategy team and Venture Studio associate.</li>
+          <li>Bocconi Students Strategy Club: Strategy &amp; Consulting associate.</li>
+          <li>Lundaekonomerna: class representative, and photographer for the union’s in-house marketing agency.</li>
+          <li>Arkad, one of Scandinavia’s largest career fairs: company host.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Reach me by <a href="mailto:emil.fekete@studbocconi.it">email</a> or on <a href="https://www.linkedin.com/in/emil-davidsson-21b576266/">LinkedIn</a>.</p>
+    <p>Hand-written HTML on GitHub Pages. The router above is the same code that runs in Emil.ai.</p>
+  </div>
+</footer>
+
+<script src="router.js"></script>
+<script>
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Page-load sequence.
+  function start() { requestAnimationFrame(function () { doc.classList.add("loaded"); }); }
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 600); })]).then(start);
+  } else { start(); }
+
+  // Top bar once the hero is out of view.
+  var bar = document.getElementById("topbar");
+  var hero = document.querySelector(".hero");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      var show = !es[0].isIntersecting;
+      bar.classList.toggle("show", show);
+      bar.setAttribute("aria-hidden", show ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function (a) { a.tabIndex = show ? 0 : -1; });
+    }, { rootMargin: "-80px 0px 0px 0px" }).observe(hero);
+
+    // Chart draws itself the first time it scrolls into view.
+    var result = document.getElementById("result");
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { result.classList.add("in"); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(result);
+  } else {
+    document.getElementById("result").classList.add("in");
+  }
+
+  // ---------- Live router ----------
+  if (!window.EmilRouter) return;
+  var R = window.EmilRouter;
+  var EXAMPLES = [
+    "What's the capital of Australia?",
+    "Write a Python function that checks whether a string is a palindrome.",
+    "Translate 'see you tomorrow' into Italian",
+    "Design the data architecture for a startup tracking 50M mobile events a month. It must stay under $500/month, be maintainable by one engineer, and support weekly cohort retention. Compare at least two designs and their trade-offs.",
+    "What does EBITDA stand for?",
+    "Prove that the OLS estimator is unbiased under the Gauss-Markov assumptions, and explain which assumption fails with omitted variable bias.",
+    "Is 9.11 larger than 9.9?",
+    "Explain why the sky is blue."
+  ];
+  var MODEL = ["Haiku 5.5", "Sonnet 5.5", "Opus 5.5"];
+  var el = {
+    console: document.getElementById("console"),
+    prompt: document.getElementById("prompt"),
+    up: document.getElementById("m-up"),
+    opus: document.getElementById("m-opus"),
+    lanes: Array.prototype.slice.call(document.querySelectorAll(".lane")),
+    verdict: document.getElementById("verdict"),
+    form: document.getElementById("try"),
+    ask: document.getElementById("ask"),
+    n: document.getElementById("l-n"),
+    spent: document.getElementById("l-spent"),
+    opusTotal: document.getElementById("l-opus"),
+    bar: document.getElementById("l-bar")
+  };
+  var totals = { n: 0, spent: 0, opus: 0 };
+  var gen = 0;            // bumps to cancel an animation in flight
+  var visible = true;
+  var pausedUntil = 0;    // autoplay waits after the visitor types
+  var i = 0;
+
+  function usd(x) { return x < 0.01 ? "$" + x.toFixed(4) : x < 1 ? "$" + x.toFixed(3) : "$" + x.toFixed(2); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function setMeter(m, p, on) {
+    m.querySelector(".fill").style.width = Math.max(1.5, p * 100) + "%";
+    m.querySelector(".val").textContent = Math.round(p * 100) + "%";
+    m.classList.toggle("over", on);
+  }
+  function clearRun() {
+    setMeter(el.up, 0, false); setMeter(el.opus, 0, false);
+    el.lanes.forEach(function (l) { l.classList.remove("on", "scan"); });
+  }
+
+  async function run(text, fromUser) {
+    var my = ++gen;
+    var alive = function () { return my === gen; };
+    clearRun();
+    el.verdict.textContent = "";
+
+    // Type the question.
+    if (reduce || fromUser) {
+      el.prompt.textContent = text;
+    } else {
+      for (var k = 1; k <= text.length; k++) {
+        if (!alive()) return;
+        el.prompt.innerHTML = escapeHtml(text.slice(0, k)) + '<span class="caret"></span>';
+        await sleep(text.length > 120 ? 9 : 22);
+      }
+      el.prompt.textContent = text;
+    }
+    await sleep(250); if (!alive()) return;
+
+    // Score it with the real model.
+    var r = R.routeMessage(text);
+    setMeter(el.up, r.pUp, r.pUp >= 0.1);
+    setMeter(el.opus, r.pOpus, r.pOpus >= 0.1);
+    await sleep(650); if (!alive()) return;
+
+    // The ladder sweeps up to the chosen model, then settles.
+    if (!reduce) {
+      for (var t = 0; t <= r.tier; t++) {
+        el.lanes.forEach(function (l, j) { l.classList.toggle("scan", j === t); });
+        await sleep(170); if (!alive()) return;
+      }
+    }
+    el.lanes.forEach(function (l, j) { l.classList.remove("scan"); l.classList.toggle("on", j === r.tier); });
+
+    var why = r.reason.split(": ")[1] || "";
+    var saved = r.opusCost > 0 ? 1 - r.cost / r.opusCost : 0;
+    el.verdict.innerHTML = "<strong>" + MODEL[r.tier] + "</strong>, about " + usd(r.cost) +
+      (r.tier < 2 ? " instead of " + usd(r.opusCost) + " on Opus (" + Math.round(saved * 100) + "% less)." : ", the same as Opus.") +
+      ' <span class="why">Signals: ' + escapeHtml(why) + ".</span>";
+
+    totals.n += 1; totals.spent += r.cost; totals.opus += r.opusCost;
+    el.n.textContent = totals.n + (totals.n === 1 ? " question" : " questions");
+    el.spent.textContent = usd(totals.spent);
+    el.opusTotal.textContent = usd(totals.opus);
+    el.bar.style.width = (100 * totals.spent / totals.opus).toFixed(1) + "%";
+  }
+
+  async function loop() {
+    for (;;) {
+      while (!visible || document.hidden || Date.now() < pausedUntil) { await new Promise(function (r) { setTimeout(r, 400); }); }
+      await run(EXAMPLES[i++ % EXAMPLES.length], false);
+      await new Promise(function (r) { setTimeout(r, reduce ? 6000 : 3200); });
+    }
+  }
+
+  el.form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = el.ask.value.trim();
+    if (!q) { el.ask.focus(); return; }
+    pausedUntil = Date.now() + 15000;
+    run(q, true);
+  });
+  el.ask.addEventListener("input", function () { pausedUntil = Date.now() + 15000; });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(el.console);
+  }
+  setTimeout(loop, reduce ? 0 : 1100);
+})();
+</script>
+</body>
+</html>
