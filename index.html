@@ -240,6 +240,29 @@ a:hover { color: var(--haiku); }
 
 .featured { padding: 2rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--surface); }
 
+/* Read more: native <details>, so it works without JS and find-in-page opens it */
+.more { margin: 1.75rem 0 0; }
+.more > summary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .55rem 1.1rem; border: 1px solid var(--ink); border-radius: 999px;
+  font-size: .9rem; font-weight: 600; cursor: pointer; list-style: none;
+  transition: background .2s, color .2s;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover { background: var(--ink); color: var(--paper); }
+.more > summary:focus-visible { border-radius: 999px; }
+.more > summary svg { width: .85rem; height: .85rem; transition: transform .3s var(--ease); }
+.more[open] > summary svg { transform: rotate(180deg); }
+.more .opened, .more[open] .closed { display: none; }
+.more[open] .opened { display: inline; }
+.more h4 { margin: 2rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: 1rem; font-weight: 650; }
+.more h4 + .text { margin-top: .6rem; }
+.more .plain { padding-top: .6rem; }
+.more .plain strong { font-weight: 650; }
+.spec { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .8rem 1.25rem; margin: .9rem 0 0; }
+.spec dt { padding-top: .2rem; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.spec dd { margin: 0; font-family: var(--serif); font-size: 1.07rem; line-height: 1.55; }
+
 /* Results chart */
 .result { margin: 2rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); }
 .result svg { display: block; width: 100%; max-width: 31rem; height: auto; overflow: visible; }
@@ -286,6 +309,8 @@ footer p { margin: 0; }
   .console { padding: 1.15rem; border-radius: 16px; }
   .meter { grid-template-columns: 7.6rem 1fr 2.4rem; gap: .5rem; }
   .featured { padding: 1.25rem; }
+  .spec { grid-template-columns: 1fr; gap: .15rem; }
+  .spec dd + dt { margin-top: .7rem; }
   .stats { grid-template-columns: 1fr; gap: .9rem; }
   .entry { grid-template-columns: 1fr; }
   .entry .when { text-align: left; }
@@ -441,12 +466,76 @@ footer p { margin: 0; }
 
         <article class="project">
           <h3>GigoMe</h3>
-          <p class="role">CTO, 16-person student team, Milan</p>
-          <p class="text">A free job board that connects university students in Milan with paid part-time jobs and gigs, from tutoring to event, concert and exhibition staffing. Students can filter by area, hours, pay and how much Italian a job needs, or browse jobs on a map, and then apply directly with the employer.</p>
-          <p class="text">A person reviews every company and every job before it goes live: pay and hours must be stated, and nothing can be asked of students up front. Employers never see student profiles, only how many times Apply was pressed on their jobs.</p>
-          <ul class="links">
-            <li><a href="https://gigome.org">gigome.org</a></li>
+          <p class="role">CTO, BSMC Venture Studio at Bocconi, Oct – Dec 2026</p>
+          <p class="text">A job board, in English and Italian, that connects university students in Milan with part-time jobs and gigs from local employers. International students struggle to find work that fits around university, because most listings ask for Italian or only circulate in WhatsApp groups and by word of mouth. GigoMe puts them in one place, with verified student accounts, reviewed employers and the details students filter on: hours per week, schedule, Italian level, pay as an hourly rate and the nearest metro station.</p>
+          <p class="text">I was CTO and the only technical person on a 16-person student team, with about five hours a week, no budget and a fixed launch date. The code was written by Claude Code under my direction: I chose the architecture and stack, scoped each feature and wrote the briefs, made the security, privacy and legal design decisions, reviewed every pull request with screenshots and tests, and ran the database and infrastructure.</p>
+
+          <ul class="stats">
+            <li><b>69</b><span>pull requests, each tested in CI before merging</span></li>
+            <li><b>16/16</b><span>database tables behind Row Level Security, with no custom API server</span></li>
+            <li><b>32</b><span>Playwright browser test suites, run on every pull request</span></li>
           </ul>
+
+          <details class="more">
+            <summary><span class="closed">Read more about how it’s built</span><span class="opened">Show less</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+
+            <h4>Architecture</h4>
+            <dl class="spec">
+              <dt>Frontend</dt>
+              <dd>A React 19 single-page app built with Vite and React Router: 18 pages, from the job board’s list and map views to the employer dashboard, job editor and admin moderation. No UI framework, just hand-written CSS with a small design system.</dd>
+              <dt>Backend</dt>
+              <dd>Supabase, with Postgres in the EU (Frankfurt). There is no custom API server: the browser talks to Postgres through Supabase’s generated REST API, and all access control lives in the database, with Row Level Security on all 16 tables, 37 policies, column-level grants and SECURITY DEFINER functions with explicit grants for anything privileged. The schema is 35 versioned SQL migrations, applied automatically when merged to main.</dd>
+              <dt>Hosting</dt>
+              <dd>Cloudflare Workers with static assets, deployed from GitHub. Pages are served as static files without running Worker code, so normal traffic stays in the free tier, and a small cron Worker pings Supabase daily so the free database never pauses. Strict Content-Security-Policy and security headers.</dd>
+              <dt>Sign-in</dt>
+              <dd>Supabase Auth. A 6-digit email code verifies the address once at sign-up, then it’s email and password. University email domains mark students as verified; anyone else can declare themselves a student and is shown as not verified. Cloudflare Turnstile protects the login.</dd>
+              <dt>Email</dt>
+              <dd>Login codes go out through Brevo SMTP from the gigome.org domain, with DKIM, SPF and DMARC set up. Incoming mail to hello@ and privacy@ is handled by Cloudflare Email Routing.</dd>
+              <dt>Maps</dt>
+              <dd>MapLibre GL with OpenFreeMap tiles. A scheduled GitHub Action builds Milan’s metro lines and stations from the City of Milan’s open data, so each job shows its nearest station and walking time. Address lookup (Nominatim) runs only when an employer presses the button.</dd>
+              <dt>Analytics</dt>
+              <dd>Cloudflare Web Analytics, which is cookieless, so there is no consent banner.</dd>
+            </dl>
+
+            <h4>Privacy, security and legal by design</h4>
+            <ul class="plain">
+              <li><strong>Discovery only, on purpose.</strong> Italian law regulates job intermediation (D.Lgs. 276/2003), so students find jobs on GigoMe and apply directly to the employer. There are no CVs, no in-platform applications and no way for employers to search students, and the repo keeps a list of what was deliberately not built.</li>
+              <li><strong>Security check.</strong> A 378-row SQL test suite creates test users inside a rolled-back sandbox, acts as a logged-out visitor, a student, a company and an admin, and verifies every permission. In CI it also breaks rules on purpose and fails unless it catches each one.</li>
+              <li><strong>GDPR.</strong> EU data residency, “Download my data”, self-service account deletion, automatic retention (a nightly pg_cron job deletes data after fixed periods), versioned Terms acceptance that can ask again when the legal text changes, and rate limits against abuse.</li>
+              <li><strong>Legal texts word for word.</strong> The Terms and Privacy Notice are rendered from the files the legal person supplies, with tests that fail if a single word differs.</li>
+              <li><strong>Moderation.</strong> An admin reviews every company and every job before it goes live, with a review checklist, reporting of listings and a moderation log.</li>
+            </ul>
+
+            <h4>Engineering details</h4>
+            <ul class="plain">
+              <li><strong>Logos without a file bucket.</strong> Company logos are stored in the database as WebP images of at most 12 KB, so account deletion and data export cover them automatically. Safari can’t encode WebP from a canvas, so the project includes a small lossless WebP (VP8L) encoder in plain JavaScript, chosen over WebAssembly to keep the strict Content-Security-Policy. Images are resized on the user’s device, so no photo metadata, such as location, ever leaves it.</li>
+              <li><strong>A “new matches” badge.</strong> It counts new jobs across all of a student’s saved searches in a single database request (a PostgREST logic tree), counting each job once and storing nothing in the browser.</li>
+              <li><strong>Fully bilingual.</strong> An English and Italian interface with a language switch, Italian-formatted dates and numbers, generated review files for the translator, and tests that fail when a translation is missing or out of date. A native Italian speaker and a translator review every Italian text, and a legal person signs off the Terms and Privacy Notice.</li>
+              <li><strong>Mobile first.</strong> Every page has a phone layout and is tested down to 320px wide.</li>
+            </ul>
+
+            <h4>Testing and CI</h4>
+            <p class="text">GitHub Actions runs on every pull request: unit tests with the Node test runner, database tests that apply all migrations to a real Postgres and then run the security check, and 32 Playwright browser test suites against a mocked backend, with screenshots uploaded as artifacts. Every database change goes through a pull request and is merged only after a manual backup.</p>
+
+            <h4>Features</h4>
+            <dl class="spec">
+              <dt>Students</dt>
+              <dd>Search and filter by keyword, area, category, job type, Italian level, remote, hours, minimum pay, schedule and languages; list and map views; saved jobs, saved searches with a “new matches” badge, followed companies, sharing, and a history of the applications they opened.</dd>
+              <dt>Employers</dt>
+              <dd>Self-service sign-up, a company profile with logo, job posting with a live preview, structured pay (hourly, monthly or per project) and a dashboard with each listing’s status.</dd>
+              <dt>Admins</dt>
+              <dd>Approval queues for companies, jobs and logos, reports, and a moderation log.</dd>
+            </dl>
+
+            <h4>Status</h4>
+            <p class="text">Live at gigome.org and in its launch phase (December 2026). Handed over to the next club team with full documentation in <a href="https://github.com/GigoMe-Venture-Studio/GigoMe/blob/main/HANDOVER.md">HANDOVER.md</a>.</p>
+          </details>
+
+          <ul class="links">
+            <li><a href="https://gigome.org">Live site</a></li>
+            <li><a href="https://github.com/GigoMe-Venture-Studio/GigoMe">Code</a></li>
+          </ul>
+          <p class="stack">React, Vite, JavaScript, PostgreSQL, Supabase, Cloudflare Workers, GitHub Actions, Playwright, MapLibre GL. Built with Claude Code.</p>
         </article>
       </div>
     </div>
