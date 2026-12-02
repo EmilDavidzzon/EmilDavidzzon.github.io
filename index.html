@@ -465,6 +465,18 @@ footer p { margin: 0; }
         </article>
 
         <article class="project">
+          <h3>Sweden Power Forecast</h3>
+          <p class="role">A pre-registered forecasting experiment on Swedish day-ahead electricity prices</p>
+          <p class="text">Every morning before the Nordic day-ahead auction closes, seven models forecast tomorrow’s hourly electricity prices in Sweden’s four bidding zones: two naive baselines, a lasso benchmark from the forecasting literature, two gradient-boosted quantile models, an ensemble, and Claude given exactly the same data. Every afternoon they are scored against the real auction results.</p>
+          <p class="text">The track record is designed to be checked. The code refuses any input that wasn’t public at forecast time, only forecasts committed by GitHub Actions before the 12:00 deadline count, forecasts are never edited or backfilled, and a hash-chained ledger makes any tampering visible. The hypotheses and statistical tests were written down before the first forecast. Live from December 2026.</p>
+          <ul class="links">
+            <li><a href="https://emildavidzzon.github.io/sweden-power-forecast/">Dashboard</a></li>
+            <li><a href="https://github.com/EmilDavidzzon/sweden-power-forecast">Code</a></li>
+          </ul>
+          <p class="stack">Python, LightGBM, scikit-learn, Claude API, Open-Meteo (ECMWF), ENTSO-E, GitHub Actions, GitHub Pages.</p>
+        </article>
+
+        <article class="project">
           <h3>GigoMe</h3>
           <p class="role">CTO, BSMC Venture Studio at Bocconi, Oct – Dec 2026</p>
           <p class="text">A job board, in English and Italian, that connects university students in Milan with part-time jobs and gigs from local employers. International students struggle to find work that fits around university, because most listings ask for Italian or only circulate in WhatsApp groups and by word of mouth. GigoMe puts them in one place, with verified student accounts, reviewed employers and the details students filter on: hours per week, schedule, Italian level, pay as an hourly rate and the nearest metro station.</p>
