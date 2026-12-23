@@ -231,7 +231,6 @@ a:hover { color: var(--haiku); }
 .project h3 { margin: 0; font-size: 1.9rem; font-weight: 680; letter-spacing: -0.02em; line-height: 1.1; }
 .project .role { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
 .project p.text { margin: 1rem 0 0; font-family: var(--serif); font-size: 1.14rem; line-height: 1.6; }
-.project > .plain { padding-top: .6rem; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
 .stats li { border-top: 2px solid var(--ink); padding-top: .6rem; }
 .stats b { display: block; font-size: 2.1rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1; }
@@ -479,19 +478,19 @@ footer p { margin: 0; }
         </article>
 
         <article class="project">
-          <h3>Monetary policy shocks and central bank speeches in the US and Sweden</h3>
-          <p class="role">Macroeconometrics, Python, text as data</p>
-          <p class="text">Factor-augmented VARs in the style of Bernanke, Boivin and Eliasz for the US and Sweden, with monthly hawkishness factors from about 5,800 speeches and statements by the Riksbank, the ECB and the Fed, and a preregistered forecast comparison against Bayesian VARs and machine learning.</p>
-          <ul class="plain">
-            <li>Speech hawkishness predicts the direction of the next policy rate decision (AUC for hikes against cuts: ECB 0.85, Riksbank 0.75; Fed 0.61, not distinguishable from 0.5), but the sign of the last change does about as well or better (0.84, 0.81, 0.86)</li>
-            <li>US replication: 13 of 14 comparable series within 0.1 of the variance shares in the published version (QJE 2005), with the first-step reading that matches it best; the literal reading gives 11</li>
-            <li>Preregistered forecasts: the speech factor improves no forecast significantly. In the US this depends on one origin, May 2020, at which forecasts of both models explode: without it 4 of 12 tests are below 5 per cent, but none over the origins before 2020</li>
-            <li>Sweden: in the report’s main tables no stable two-step run with the policy rate on 2001 to 2026 finds a significant effect on GDP, industrial production, CPIF or the krona. With the 2-year yield and two lags the krona gets significantly stronger, and with the policy rate on data up to 2014 GDP falls significantly</li>
+          <h3>Monetary policy shocks and central bank speeches</h3>
+          <p class="role">Factor models of the US and Swedish economies, with a factor built from central bank speeches</p>
+          <p class="text">About 5,800 speeches and statements from the Riksbank, the ECB and the Fed are scored for how hawkish they are. The monthly score goes into factor-augmented VARs, which sum up a large set of economic series in a few factors and model them together with the policy rate. The US model replicates Bernanke, Boivin and Eliasz (QJE 2005).</p>
+          <p class="text">The score separates coming rate hikes from cuts at the ECB and the Riksbank, but assuming that the next change goes the same way as the last one works about as well. Adding speeches improved no forecast significantly, although the US part of that result depends on a single month, May 2020. For Sweden, the models can’t settle how a rate rise affects output, prices or the krona.</p>
+          <ul class="stats">
+            <li><b>0.85</b><span>AUC for ECB hikes against cuts a month ahead (0.5 is chance). The direction of the last change gets 0.84</span></li>
+            <li><b>13/14</b><span>US series within 0.1 of the published paper, with the reading of its method that fits best</span></li>
+            <li><b>0/24</b><span>preregistered forecasts improved significantly by adding speeches</span></li>
           </ul>
-          <p class="text">I chose the project, made the decisions recorded in its log and wrote the 13 interpretation paragraphs of the report. Claude wrote the code, ran the analyses and drafted the remaining text. It also checked the 13 paragraphs against the results and suggested corrections. Choices that came up while it worked unattended were settled by a written protocol.</p>
+          <p class="text">I chose the project, made the decisions recorded in its log and wrote the 13 interpretation paragraphs of the report. Claude wrote the code, ran the analyses, drafted the rest of the text and suggested corrections to mine. Choices that came up while it worked unattended followed a written protocol.</p>
           <ul class="links">
             <li><a href="https://emildavidzzon.github.io/favar-text-factor/">Dashboard</a></li>
-            <li><a href="https://emildavidzzon.github.io/favar-text-factor/report.pdf">Report (PDF, draft)</a></li>
+            <li><a href="https://emildavidzzon.github.io/favar-text-factor/report.pdf">Report (PDF)</a></li>
             <li><a href="https://github.com/EmilDavidzzon/favar-text-factor">Code</a></li>
           </ul>
           <p class="stack">Python, statsmodels, scikit-learn, LightGBM, FinBERT, LaTeX, GitHub Actions, GitHub Pages.</p>
