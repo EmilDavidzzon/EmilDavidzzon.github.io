@@ -479,12 +479,18 @@ footer p { margin: 0; }
 
         <article class="project">
           <h3>Monetary policy shocks and central bank speeches</h3>
-          <p class="role">Factor-augmented VARs for the US and Sweden, with a factor built from central bank speeches</p>
-          <p class="text">About 6,000 Riksbank, ECB and Fed speeches are scored for hawkishness with a dictionary. The monthly score predicts the direction of the next policy rate decision: the AUC for hikes against cuts is 0.73 for the Riksbank, 0.86 for the ECB and 0.62 for the Fed, where 0.5 is chance. For the Riksbank and the ECB it adds to what this month’s decision already says; for the Fed the gain is not significant.</p>
-          <p class="text">The US model repeats the two-step FAVAR of Bernanke, Boivin and Eliasz on current FRED-MD data for 1959 to 2001. For 13 of 14 comparable series, the share of variance explained is within 0.1 of the published paper (QJE 2005). That uses the reading of their first step that fits the paper best; the literal reading gives 11 of 14. In a preregistered forecast comparison, the speech factors give no significant improvement. For Sweden, no stable specification identifies a policy shock with significant effects on output, prices or the krona. Results as of December 2026.</p>
+          <p class="role">Factor models of the US and Swedish economies, with a factor built from central bank speeches</p>
+          <p class="text">About 5,800 speeches and statements from the Riksbank, the ECB and the Fed are scored for how hawkish they are. The monthly score goes into factor-augmented VARs, which sum up a large set of economic series in a few factors and model them together with the policy rate. The US model replicates Bernanke, Boivin and Eliasz (QJE 2005).</p>
+          <p class="text">The score separates coming rate hikes from cuts at the ECB and the Riksbank, but assuming that the next change goes the same way as the last one works about as well. Adding speeches improved no forecast significantly, although the US part of that result depends on a single month, May 2020. For Sweden, the models can’t settle how a rate rise affects output, prices or the krona.</p>
+          <ul class="stats">
+            <li><b>0.85</b><span>AUC for ECB hikes against cuts a month ahead (0.5 is chance). The direction of the last change gets 0.84</span></li>
+            <li><b>13/14</b><span>US series within 0.1 of the published paper, with the reading of its method that fits best</span></li>
+            <li><b>0/24</b><span>preregistered forecasts improved significantly by adding speeches</span></li>
+          </ul>
+          <p class="text">I chose the project, made the decisions recorded in its log and wrote the 13 interpretation paragraphs of the report. Claude wrote the code, ran the analyses, drafted the rest of the text and suggested corrections to mine. Choices that came up while it worked unattended followed a written protocol.</p>
           <ul class="links">
             <li><a href="https://emildavidzzon.github.io/favar-text-factor/">Dashboard</a></li>
-            <li><a href="https://emildavidzzon.github.io/favar-text-factor/report.pdf">Report (PDF, draft)</a></li>
+            <li><a href="https://emildavidzzon.github.io/favar-text-factor/report.pdf">Report (PDF)</a></li>
             <li><a href="https://github.com/EmilDavidzzon/favar-text-factor">Code</a></li>
           </ul>
           <p class="stack">Python, statsmodels, scikit-learn, LightGBM, FinBERT, LaTeX, GitHub Actions, GitHub Pages.</p>
