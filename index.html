@@ -467,14 +467,15 @@ footer p { margin: 0; }
         <article class="project">
           <h3>Sweden Power Forecast</h3>
           <p class="role">A pre-registered forecasting experiment on Swedish day-ahead electricity prices</p>
-          <p class="text">Every morning before the Nordic day-ahead auction closes, seven models forecast tomorrow’s hourly electricity prices in Sweden’s four bidding zones: two naive baselines, a lasso benchmark from the forecasting literature, two gradient-boosted quantile models, an ensemble, and Claude given exactly the same data. Every afternoon they are scored against the real auction results.</p>
-          <p class="text">The track record can’t be quietly edited. Every input must have been public before the forecast was made, which the code enforces. Forecasts are committed automatically by GitHub Actions to a branch that blocks history rewrites, with no exception for me as the owner, and a hash-chained ledger makes any later change visible. The hypotheses are registered before the first forecast. Live from December 2026.</p>
+          <p class="text">Every morning before the Nordic day-ahead auction closes, seven models forecast tomorrow’s hourly electricity prices in Sweden’s four bidding zones: two naive baselines, a lasso benchmark from the forecasting literature, two gradient-boosted quantile models, an ensemble, and Claude, which gets two weeks of prices, the same weather forecast and the calendar as text. Every afternoon they are scored against the real auction results.</p>
+          <p class="text">The track record can’t be quietly edited. Every input must have been public before the forecast was made, which the code enforces. Forecasts are committed automatically by GitHub Actions to a branch that blocks history rewrites, with no exception for me as the owner, and a hash-chained ledger makes any later change visible. The hypotheses were registered before the first forecast. Live since 5 December 2026, with the main analysis in June 2027. The report covers the theory with proofs, the design, a backtest and the live results, and it updates itself as new days are scored.</p>
           <ul class="links">
+            <li><a href="https://emildavidzzon.github.io/sweden-power-forecast/report.pdf">Report (PDF)</a></li>
             <li><a href="https://emildavidzzon.github.io/sweden-power-forecast/">Dashboard</a></li>
             <li><a href="https://github.com/EmilDavidzzon/sweden-power-forecast/blob/main/reports/crosscheck.md">Data cross-check</a></li>
             <li><a href="https://github.com/EmilDavidzzon/sweden-power-forecast">Code</a></li>
           </ul>
-          <p class="stack">Python, LightGBM, scikit-learn, Claude API, Open-Meteo (ECMWF), ENTSO-E, GitHub Actions, GitHub Pages.</p>
+          <p class="stack">Python, LightGBM, scikit-learn, Claude API, Open-Meteo (ECMWF), ENTSO-E, GitHub Actions, GitHub Pages. Built with Claude Code.</p>
         </article>
 
         <article class="project">
