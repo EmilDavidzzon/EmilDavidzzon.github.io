@@ -498,6 +498,25 @@ footer p { margin: 0; }
         </article>
 
         <article class="project">
+          <h3>Two scoreboards for one war</h3>
+          <p class="role">Does it matter what a prediction market settles on? A preregistered test on oil and the Strait of Hormuz</p>
+          <p class="text">During the 2026 closure of the Strait of Hormuz, some bets on Polymarket paid out on a count of ships built from their tracking signals. Others paid out on political events in the same war. Many tankers sailed with the signal off. Measured against published estimates, the count saw about 26% of the tankers before August and 7% from August on. I tested whether the odds that depended on the count stopped following the oil price.</p>
+          <p class="text">No difference was found. Over the whole period, the registered test would have found a gap about 60% as large as the political odds' own reaction about 9 times out of 10. That test limits the weight of extreme days. Without the limit, a gap of that size can't be ruled out. For the months from August on, the data are too thin to tell. The two kinds of bet are also about different events, so the result does not prove that the settlement source is irrelevant.</p>
+          <ul class="stats">
+            <li><b>75</b><span>contracts compared on 264 steps of 12 hours, 15 of them settled on ship tracking</span></li>
+            <li><b>0.003</b><span>gap between the two kinds of odds in log-odds when oil rises by one standard deviation (95% interval −0.020 to 0.026). The political odds alone move by −0.064</span></li>
+            <li><b>0/24</b><span>tests that found a better machine-learning forecast of the oil price when odds were added</span></li>
+          </ul>
+          <p class="text">I chose the topic, set the conditions for the project and developed the question together with Claude. Claude wrote the code, ran the analyses and drafted the paper, following a design fixed before the results were known.</p>
+          <ul class="links">
+            <li><a href="https://emildavidzzon.github.io/two-scoreboards/">Dashboard</a></li>
+            <li><a href="https://emildavidzzon.github.io/two-scoreboards/report.pdf">Paper (PDF)</a></li>
+            <li><a href="https://github.com/EmilDavidzzon/two-scoreboards">Code</a></li>
+          </ul>
+          <p class="stack">Python, scikit-learn, statsmodels, LaTeX, GitHub Pages. Built with Claude Code.</p>
+        </article>
+
+        <article class="project">
           <h3>GigoMe</h3>
           <p class="role">CTO, BSMC Venture Studio at Bocconi, Oct – Dec 2026</p>
           <p class="text">A job board, in English and Italian, that connects university students in Milan with part-time jobs and gigs from local employers. International students struggle to find work that fits around university, because most listings ask for Italian or only circulate in WhatsApp groups and by word of mouth. GigoMe puts them in one place, with verified student accounts, reviewed employers and the details students filter on: hours per week, schedule, Italian level, pay as an hourly rate and the nearest metro station.</p>
